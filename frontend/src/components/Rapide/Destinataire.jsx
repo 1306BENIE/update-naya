@@ -68,5 +68,4 @@ const Destinataire = ({ formData, handleInputChange, formErrors }) => {
     </motion.div>
   );
 };
-
 export default Destinataire;

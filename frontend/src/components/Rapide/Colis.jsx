@@ -4,7 +4,6 @@ import InputField from './InputField';
 import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
 import { FaCalendarAlt, FaInfoCircle } from 'react-icons/fa';
-
 const Colis = ({
   formData,
   handleInputChange,
@@ -80,58 +79,6 @@ const Colis = ({
             required
             error={formErrors.nombreColis}
           />
-        </motion.div>
-
-        <motion.div variants={itemVariants}>
-          <InputField
-            label="Poids (kg) (facultatif)"
-            name="poids"
-            value={formData.poids}
-            onChange={handleInputChange}
-            placeholder="Ex: 2.5"
-            type="number"
-            min={0}
-          />
-        </motion.div>
-
-        <motion.div variants={itemVariants}>
-          <InputField
-            label="Dimensions (L x l x H cm) (facultatif)"
-            name="dimensions"
-            value={formData.dimensions}
-            onChange={handleInputChange}
-            placeholder="Ex: 30x20x15"
-          />
-        </motion.div>
-
-        <motion.div variants={itemVariants}>
-          <InputField
-            label="Valeur Déclarée (FCFA) (facultatif)"
-            name="valeurColis"
-            value={formData.valeurColis}
-            onChange={handleInputChange}
-            placeholder="Ex: 15000"
-            type="number"
-            min={0}
-            error={formErrors.valeurColis}
-          />
-        </motion.div>
-
-        <motion.div variants={itemVariants} className="md:col-span-2 flex items-start mt-4">
-          <label htmlFor="assurance" className="flex items-start cursor-pointer">
-            <input
-              type="checkbox"
-              id="assurance"
-              name="assurance"
-              checked={formData.assurance}
-              onChange={handleInputChange}
-              className="form-checkbox h-5 w-5 text-purple-600 rounded mt-1 focus:ring-purple-500"
-            />
-            <span className="ml-3 text-base font-medium text-gray-700">
-              Assurance <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.3 }} className="inline-block"><FaInfoCircle className="inline-block ml-1 text-purple-400" /></motion.span>
-              <p className="text-sm text-gray-500 font-normal mt-1">(1% de la valeur déclarée, min. 500 FCFA)</p>
-            </span>
-          </label>
         </motion.div>
       </div>
 

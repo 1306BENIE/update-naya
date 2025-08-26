@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -531,7 +530,7 @@ const AuthModal = ({ showModal, onClose, isNewUser, setIsNewUser, onSuccess }) =
       <label className="block text-sm font-medium text-gray-700 mb-2">
         Vous êtes
       </label>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-1">
         <motion.button
           type="button"
           whileHover={{ scale: 1.05 }}
@@ -569,7 +568,7 @@ const AuthModal = ({ showModal, onClose, isNewUser, setIsNewUser, onSuccess }) =
           )}
         </motion.button>
         
-        <motion.button
+        {/* <motion.button
           type="button"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -604,7 +603,7 @@ const AuthModal = ({ showModal, onClose, isNewUser, setIsNewUser, onSuccess }) =
               <FaCheck className="text-xs" />
             </motion.div>
           )}
-        </motion.button>
+        </motion.button> */}
         
         {/* <motion.button
           type="button"

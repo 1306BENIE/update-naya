@@ -79,10 +79,10 @@ const Navbar = ({ isLoggedIn, onLoginClick, onLogout }) => {
     };
   }, []);
 
-  const goToManager = () => {
-    navigate('/manager');
-    setDropdownOpen(false);
-  };
+  // const goToManager = () => {
+  //   navigate('/manager');
+  //   setDropdownOpen(false);
+  // };
 
   return (
     <>
@@ -149,7 +149,7 @@ const Navbar = ({ isLoggedIn, onLoginClick, onLogout }) => {
           </motion.div>
 
           <div className="flex items-center gap-4">
-            {isLoggedIn && userData && (userData.role === 'manager' || userData.role === 'admin') && (
+            {/* {isLoggedIn && userData && (userData.role === 'manager' || userData.role === 'admin') && (
               <motion.button
                 variants={SlideDown(0.4)}
                 initial="initial"
@@ -174,7 +174,7 @@ const Navbar = ({ isLoggedIn, onLoginClick, onLogout }) => {
                 <FaCashRegister className="text-emerald-600" />
                 <span>Caisse</span>
               </motion.button>
-            )}
+            )} */}
 
             <div className="relative" ref={dropdownRef}>
               <motion.button
@@ -236,11 +236,11 @@ const Navbar = ({ isLoggedIn, onLoginClick, onLogout }) => {
                             {userData.phone}
                           </div>
                           <div className="text-xs text-gray-500 mt-1 flex items-center">
-                            {userData.role === 'manager' && (
+                            {/* {userData.role === 'manager' && (
                               <span className="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs ml-2">
                                 Manager
                               </span>
-                            )}
+                            )} */}
                             {/* {userData.role === 'admin' && (
                               <span className="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs ml-2">
                                 Admin

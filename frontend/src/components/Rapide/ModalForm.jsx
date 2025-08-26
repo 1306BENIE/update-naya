@@ -28,12 +28,12 @@ const ModalForm = ({ user, onClose, onCommandeCreated }) => {
   const ads = [
     { image: "/src/assets/pub/im1.jpg" },
     { image: "/src/assets/pub/im2.jpg" },
+    { image: "/src/assets/pub/im2.jpg" },
     { image: "/src/assets/pub/im3.jpg" },
-    { image: "/src/assets/pub/im4.jpg" },
     { image: "/src/assets/pub/im5.jpg" },
     { image: "/src/assets/pub/im6.jpg" },
     { image: "/src/assets/pub/im7.jpg" },
-    { image: "/src/assets/pub/im8.jpg" }
+    { image: "/src/assets/pub/im4.jpg" }
   ];
 
   useEffect(() => {
@@ -43,13 +43,13 @@ const ModalForm = ({ user, onClose, onCommandeCreated }) => {
       // Timer pour le défilement des images
       interval = setInterval(() => {
         setCurrentAdIndex(prev => (prev + 1) % ads.length);
-      }, 3750);
+      }, 1000);
       
       // Timer pour la durée totale de la pub (30 secondes)
       const totalTimer = setTimeout(() => {
         setShowFullScreenAd(false);
         setShowConfirmation(true);
-      }, 10000);
+      }, 8000);
       
       // Timer pour le compte à rebours
       const countdownTimer = setInterval(() => {
@@ -62,7 +62,7 @@ const ModalForm = ({ user, onClose, onCommandeCreated }) => {
         clearInterval(countdownTimer);
       };
     } else {
-      setAdTimer(30); 
+      setAdTimer(10); 
     }
   }, [showFullScreenAd]);
 
@@ -247,9 +247,9 @@ const ModalForm = ({ user, onClose, onCommandeCreated }) => {
           type: formData.typeColis,
           nombre: formData.nombreColis,
           poids: formData.poids ? parseFloat(formData.poids) : 0,
-          dimensions: formData.dimensions?.trim() || "",
-          valeur: formData.valeurColis ? parseFloat(formData.valeurColis) : 0,
-          assurance: formData.assurance,
+          // dimensions: formData.dimensions?.trim() || "",
+          // valeur: formData.valeurColis ? parseFloat(formData.valeurColis) : 0,
+          // assurance: formData.assurance,
           dateLivraison: dateLivraison.toISOString(),
           heureLivraison: heureLivraison,
           instructions: formData.instructions?.trim() || "",
@@ -340,31 +340,85 @@ const ModalForm = ({ user, onClose, onCommandeCreated }) => {
     if (!commandeConfirmee) return;
     
     const message = `Akwaba ! Je suis ${formData.nomExp}. 
-J'ai passé une commande (${commandeConfirmee.commandeId}) à livrer le ${new Date(commandeConfirmee.colis.dateLivraison).toLocaleDateString('fr-FR')} à ${commandeConfirmee.colis.heureLivraison}. 
+    J'ai passé une commande (${commandeConfirmee.commandeId}) à livrer le ${new Date(commandeConfirmee.colis.dateLivraison).toLocaleDateString('fr-FR')} à ${commandeConfirmee.colis.heureLivraison}. 
 
-*Expéditeur:*
-- Nom: ${commandeConfirmee.expedition.nomComplet}
-- Téléphone: ${commandeConfirmee.expedition.telephone}
-- Adresse: ${commandeConfirmee.expedition.adresse || 'N/A'}
+    *Expéditeur:*
+    - Nom: ${commandeConfirmee.expedition.nomComplet}
+    - Téléphone: ${commandeConfirmee.expedition.telephone}
+    - Adresse: ${commandeConfirmee.expedition.adresse || 'N/A'}
 
-*Destinataire:*
-- Nom: ${commandeConfirmee.destination.nomComplet}
-- Téléphone: ${commandeConfirmee.destination.telephone}
-- Adresse: ${commandeConfirmee.destination.adresse}
+    *Destinataire:*
+    - Nom: ${commandeConfirmee.destination.nomComplet}
+    - Téléphone: ${commandeConfirmee.destination.telephone}
+    - Adresse: ${commandeConfirmee.destination.adresse}
 
-*Colis:*
-- Description: ${commandeConfirmee.colis.description}
-- Type: ${commandeConfirmee.colis.type}
-- Nombre: ${commandeConfirmee.colis.nombre}
-- Instructions: ${commandeConfirmee.colis.instructions || 'Aucune'}
+    *Colis:*
+    - Description: ${commandeConfirmee.colis.description}
+    - Type: ${commandeConfirmee.colis.type}
+    - Nombre: ${commandeConfirmee.colis.nombre}
+    - Instructions: ${commandeConfirmee.colis.instructions || 'Aucune'}
 
-Pouvez-vous me confirmer le prix de livraison ?`; 
+    Pouvez-vous me confirmer le prix de livraison ?`; 
 
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/2250758732521?text=${encodedMessage}`;
-    
-    window.open(whatsappUrl, '_blank');
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappUrl = `https://wa.me/2250758732521?text=${encodedMessage}`;
+        
+        window.open(whatsappUrl, '_blank');
   };
+
+
+  // const redirectToWhatsApp = (e) => {
+  //   if (e) e.stopPropagation();
+    
+  //   if (!commandeConfirmee) return;
+    
+  //   // Utiliser les données de formData comme fallback si commandeConfirmee est incomplet
+  //   const expediteurNom = commandeConfirmee.expedition?.nomComplet || formData.nomExp;
+  //   const expediteurTel = commandeConfirmee.expedition?.telephone || formData.numExp;
+  //   const expediteurAdresse = commandeConfirmee.expedition?.adresse || formData.adresseExp;
+    
+  //   const destinataireNom = commandeConfirmee.destination?.nomComplet || formData.nomDest;
+  //   const destinataireTel = commandeConfirmee.destination?.telephone || formData.numDest;
+  //   const destinataireAdresse = commandeConfirmee.destination?.adresse || formData.adresseDest;
+    
+  //   const colisDescription = commandeConfirmee.colis?.description || formData.nomColis;
+  //   const colisType = commandeConfirmee.colis?.type || formData.typeColis;
+  //   const colisNombre = commandeConfirmee.colis?.nombre || formData.nombreColis;
+  //   const colisInstructions = commandeConfirmee.colis?.instructions || formData.instructions;
+    
+  //   const livraisonDate = commandeConfirmee.colis?.dateLivraison 
+  //     ? new Date(commandeConfirmee.colis.dateLivraison) 
+  //     : dateLivraison;
+    
+  //   const livraisonHeure = commandeConfirmee.colis?.heureLivraison || heureLivraison;
+    
+  //   const message = `Akwaba ! Je suis ${expediteurNom}. 
+  // J'ai passé une commande (${commandeConfirmee._id || commandeConfirmee.commandeId}) à livrer le ${livraisonDate.toLocaleDateString('fr-FR')} à ${livraisonHeure}. 
+  
+  // *Expéditeur:*
+  // - Nom: ${expediteurNom}
+  // - Téléphone: ${expediteurTel}
+  // - Adresse: ${expediteurAdresse || 'N/A'}
+  
+  // *Destinataire:*
+  // - Nom: ${destinataireNom}
+  // - Téléphone: ${destinataireTel}
+  // - Adresse: ${destinataireAdresse}
+  
+  // *Colis:*
+  // - Description: ${colisDescription}
+  // - Type: ${colisType}
+  // - Nombre: ${colisNombre}
+  // - Instructions: ${colisInstructions || 'Aucune'}
+  
+  // Pouvez-vous me confirmer le prix de livraison ?`; 
+  
+  //   const encodedMessage = encodeURIComponent(message);
+  //   const whatsappUrl = `https://wa.me/2250758732521?text=${encodedMessage}`;
+    
+  //   window.open(whatsappUrl, '_blank');
+  // };
+
 
   const modalVariants = {
     hidden: { opacity: 0, scale: 0.8, y: 50 },
@@ -533,29 +587,6 @@ Pouvez-vous me confirmer le prix de livraison ?`;
             </p>
             
             <div className="flex flex-wrap justify-center gap-4">
-              {/* <motion.button
-                onClick={handleNewOrder}
-                className="px-6 py-3 bg-gradient-to-r from-emerald-500 
-                to-teal-400 text-white rounded-full font-semibold hover:from-emerald-600
-                 hover:to-teal-500 transition-colors duration-200 shadow-lg"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Nouvelle Commande
-              </motion.button>
-               */}
-              {/* <motion.a
-                href="tel:0758732521"
-                className="px-6 py-3 bg-gradient-to-r from-purple-500
-                 to-indigo-600 text-white rounded-full font-semibold hover:from-purple-600
-                  hover:to-indigo-700 transition-colors duration-200 shadow-lg flex items-center"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <FaPhone className="mr-2" /> Appeler
-              </motion.a> */}
-              
-              {/* Bouton WhatsApp dans la confirmation */}
               <motion.button
                 onClick={redirectToWhatsApp}
                 className="px-6 py-3 bg-gradient-to-r from-green-500
@@ -793,14 +824,14 @@ Pouvez-vous me confirmer le prix de livraison ?`;
                               <p className="text-sm text-gray-500">Dimensions</p>
                               <p className="font-medium">{formData.dimensions || 'N/A'}</p>
                             </div>
-                            <div>
+                            {/* <div>
                               <p className="text-sm text-gray-500">Valeur Déclarée</p>
                               <p className="font-medium">{formData.valeurColis ? `${formData.valeurColis} FCFA` : 'N/A'}</p>
                             </div>
                             <div>
                               <p className="text-sm text-gray-500">Assurance</p>
                               <p className="font-medium">{formData.assurance ? 'Oui' : 'Non'}</p>
-                            </div>
+                            </div> */}
                           </div>
                         </div>
                       </div>
@@ -851,7 +882,9 @@ Pouvez-vous me confirmer le prix de livraison ?`;
               <motion.button
                 onClick={prevStep}
                 disabled={currentStep === 1 || isSubmitting}
-                className="px-6 py-3 bg-white/20 backdrop-blur-sm text-white rounded-full font-semibold hover:bg-white/30 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center"
+                className="px-6 py-3 bg-white/20 backdrop-blur-sm text-green
+                 rounded-full font-semibold hover:bg-white/30 transition-colors duration-200
+                  disabled:opacity-50 disabled:cursor-not-allowed shadow-md flex items-center"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -864,7 +897,9 @@ Pouvez-vous me confirmer le prix de livraison ?`;
               {currentStep < steps.length ? (
                 <motion.button
                   onClick={nextStep}
-                  className="px-8 py-3 bg-gradient-to-r from-yellow-400 to-yellow-500 text-white rounded-full font-semibold hover:from-yellow-500 hover:to-yellow-600 transition-all duration-200 shadow-lg flex items-center"
+                  className="px-8 py-3 bg-gradient-to-r from-yellow-50 to-yellow-100
+                   text-green rounded-full font-semibold hover:from-yellow-200 hover:to-yellow-100
+                    transition-all duration-200 shadow-lg flex items-center"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >

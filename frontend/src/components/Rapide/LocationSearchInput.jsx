@@ -90,6 +90,5 @@ const LocationSearchInput = ({ searchQuery, setSearchQuery, searchResults, selec
     </motion.div>
   );
 };
-
 export default LocationSearchInput;
 

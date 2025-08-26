@@ -1,0 +1,8 @@
+VITE_API_URL=http://localhost:5000
+
+# Configuration de l'environnement
+VITE_NODE_ENV=development
+
+# Configuration des fonctionnalités
+VITE_ENABLE_ANALYTICS=false
+VITE_ENABLE_NOTIFICATIONS=true
